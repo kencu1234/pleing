@@ -967,6 +967,19 @@ label {
 	padding: 0px 40px;
 	margin-top: 15px;
 }
+
+.product-menu-box {
+	background: white;
+	text-align: center;
+	display: flex;
+	padding: 10px 50px;
+	border-radius: 4px;
+	position: relative;
+	margin-top: -50px;
+	margin-bottom: 40px;
+	z-index: 1;
+}
+
 .product-menu {
 	/* background: #fff; */
 	border-radius: 0px;
@@ -978,7 +991,7 @@ label {
 	flex-wrap: wrap;
 }
 .product-menu button {
-	min-width: 150px;
+	min-width: 140px;
 	font-size: 14px;
 	font-weight: 500;
 	border: none;
