@@ -4,13 +4,60 @@
 // preloader
 function preloader() {
 	$('#preloader').delay(0).fadeOut();
+
+	const video = document.getElementById("videobg");
+  	video.playbackRate = 0.2;
+	$('#pause_button').hide()
+
+	$('#play_button').click(function() {
+		playBGVideo()
+	});
+	$('#pause_button').click(function() {
+		playBGVideo()
+	});
+
+	$('#popup-modal').on('hidden.bs.modal', function () {
+		$('#videoFrame').attr('src', '');
+	});
+
 };
+
+let isPlaying = false
+
+function playBGVideo() {
+	isPlaying = !isPlaying
+	const video = document.getElementById("videobg");
+	if (video) {
+		if (isPlaying) {
+			video.play();
+			$('#pause_button').show()
+			$('#play_button').hide()
+		} else {
+			video.pause();
+			$('#play_button').show()
+			$('#pause_button').hide()
+		}
+	}
+}
 
 $(window).on('load', function () {
 	preloader();
 	aosanimation();
 	counter();
 	wowanimation();
+
+	$('.product-active').imagesLoaded(function () {
+        // init Isotope with default filter
+        var $grid = $('.product-active').isotope({
+            itemSelector: '.grid-item',
+            percentPosition: true,
+            masonry: {
+                columnWidth: 1,
+            },
+            filter: '.cat-zero' // <-- show only cat-zero items on load
+        });
+    });
+
 });
 
 
@@ -156,8 +203,12 @@ $('.product-active').imagesLoaded( function() {
 	  percentPosition: true,
 	  masonry: {
 		columnWidth: 1,
-	  }
+	  },
 	});
+
+	var filterValue = $(this).attr('data-filter');
+	$grid.isotope({ filter: filterValue });
+
 	// filter items on button click
 	$('.product-menu').on('click', 'button', function () {
 		var filterValue = $(this).attr('data-filter');
@@ -194,7 +245,7 @@ function counter() {
 $('[data-countdown]').each(function () {
 var $this = $(this), finalDate = $(this).data('countdown');
 $this.countdown(finalDate, function (event) {
-	$this.html(event.strftime('<div class="time-count"><span>%D</span>Days</div>'));
+	$this.html(event.strftime('<div class="time-count"><span>%D</span>Day</div>'));
 });
 });
 

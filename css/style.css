@@ -286,7 +286,7 @@ label {
 	background-image: -webkit-linear-gradient( -19deg, rgb(252,98,116) 0%, rgb(255,153,69) 100%);
 	background-image: -ms-linear-gradient( -19deg, rgb(252,98,116) 0%, rgb(255,153,69) 100%);
 	color: #fff;
-	width: 42px;
+	width: 60px;
 	height: 36px;
 	display: inline-block;
 	text-align: center;
@@ -660,9 +660,79 @@ label {
 	z-index: 2;
 }
 
+/* 4. Popup modal */
+#popup-modal {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	background-color: rgba(23,26,33,.95);
+}
+#popup-modal .modal-dialog {
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: 0;
+	display: flex;
+	align-items: center;   /* vertical center */
+	justify-content: center; /* horizontal center */
+	margin: auto;
+}
+
+ #popup-modal .modal-dialog .modal-content {
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: 0;
+	display: flex;
+	align-items: center;   /* vertical center */
+	justify-content: center; /* horizontal center */
+	margin: auto;
+}
+
+#popup-modal .modal-dialog .modal-content .popup-content {
+	position: absolute;
+	background: 0;
+	border: none;
+	width: 1200px;  
+	height: auto;  
+}
+
+#popup-modal .modal-dialog .modal-content .popup-content iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	min-height: 200px !important;
+}
+
+#popup-modal .modal-dialog .modal-content .popup-content video {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	min-height: 200px !important;
+}
+
+/* Responsive switch for smaller screens */
+@media (max-width: 900px) {
+  #popup-modal .modal-dialog .modal-content .popup-content {
+    width: 90%;
+    aspect-ratio: 16 / 9; /* maintain video ratio */
+    height: auto;         /* let aspect-ratio control height */
+  }
+
+  #popup-modal .modal-dialog .modal-content .popup-content iframe {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+
 /* 5. Slider */
 .slider-bg {
-	background-image: url(../img/slider/slider_bg.jpg);
+	background-color: rgba(120, 0, 201, 0.92);
 	background-position: center;
 	background-size: cover;
 	position: relative;
@@ -675,8 +745,17 @@ label {
 .slider-wrap {
 	padding: 235px 0;
 }
+.slider-content h1 {
+	font-size: 70px;
+	font-weight: 800;
+	color: #fff;
+	line-height: 1.1;
+	padding-bottom: 10px;
+	margin-bottom: 5px;
+	position: relative;
+}
 .slider-content h2 {
-	font-size: 80px;
+	font-size: 70px;
 	font-weight: 800;
 	color: #fff;
 	line-height: 1.1;
@@ -689,7 +768,7 @@ label {
 	position: absolute;
 	left: 0;
 	bottom: 0;
-	background: #fff;
+	/* background: #fff; */
 	width: 160px;
 	height: 2px;
 }
@@ -794,13 +873,14 @@ label {
 	padding: 0 80px;
 }
 .gemas-search-box form {
+	background: white;
+	text-align: center;
 	display: flex;
-	background: #fff;
-	padding: 60px 90px;
-	box-shadow: 0px 9px 54.87px 4.13px rgba(67, 7, 122, 0.07);
+	padding: 10px 50px;
 	border-radius: 4px;
 	position: relative;
-	margin-top: -53px;
+	margin-top: -50px;
+	margin-bottom: 40px;
 	z-index: 1;
 }
 .gemas-search-box .custom-select {
@@ -811,7 +891,6 @@ label {
 	line-height: 1.6;
 	color: #595959;
 	vertical-align: middle;
-	background: url("http://blog.idevelopweb.site/wp-content/uploads/2016/05/nw_selarw.png") no-repeat scroll 97.5% center;
 	border: 2px solid #e7e7e7;
 	border-radius: 3px;
 	box-shadow: none;
@@ -827,11 +906,11 @@ label {
 	color: #595959;
 }
 .gemas-search-box input {
-	width: 675px;
+	width: 800px;
 	border: 2px solid #e7e7e7;
 	border-right: none;
 	height: 61px;
-	padding: 15px 25px;
+	padding: 15px 15px;
 	border-left: none;
 	font-size: 14px;
 	color: #595959;
@@ -841,7 +920,7 @@ label {
 	color: #9b9b9b;
 }
 .gemas-search-box button {
-	width: 61px;
+	min-width: 61;
 	height: 61px;
 	border: none;
 	padding: 10px;
@@ -889,9 +968,9 @@ label {
 	margin-top: 15px;
 }
 .product-menu {
-	background: #fff;
-	border-radius: 4px;
-	box-shadow: 0px 0px 18px 0px rgba(149, 149, 149, 0.1);
+	/* background: #fff; */
+	border-radius: 0px;
+	/* box-shadow: 0px 0px 18px 0px rgba(149, 149, 149, 0.1); */
 	padding: 25px 20px 10px;
 	display: flex;
 	align-items: center;
@@ -1714,15 +1793,15 @@ h5.vendor-wrap-title {
 	text-transform: uppercase;
 }
 .ct-pricing-item .ct-pricing-meta {
-	width: 162px;
+	width: 202px;
 	height: 162px;
 	background: linear-gradient(to right, #fc6274 0%, #ff9945 100%);
-	-webkit-border-radius: 162px;
-	-khtml-border-radius: 162px;
-	-moz-border-radius: 162px;
-	-ms-border-radius: 162px;
-	-o-border-radius: 162px;
-	border-radius: 162px;
+	-webkit-border-radius: 16px;
+	-khtml-border-radius: 16px;
+	-moz-border-radius: 16px;
+	-ms-border-radius: 16px;
+	-o-border-radius: 16px;
+	border-radius: 16px;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1881,18 +1960,21 @@ h5.vendor-wrap-title {
 
 /* 11. Services */
 .services-box {
-	background: #fff;
+	background-color: transparent;
 	position: relative;
 	z-index: 1;
-	border-radius: 2px;
-	box-shadow: 0px 0px 13px 0px rgba(191, 191, 191, 0.24);
+	margin: auto;
 }
 .services-box-head {
-	padding: 40px 30px 30px;
-	border-bottom: 1px solid #eeeeee;
+	background-color: transparent;
+	margin: auto;
+	text-align: center;
 }
 .services-box-head img {
-	margin-bottom: 25px;
+	background-color: transparent;
+	margin: auto;
+	display: flex;
+	text-align: center !important;
 }
 .services-box-head h4 {
 	font-size: 20px;
@@ -1901,7 +1983,7 @@ h5.vendor-wrap-title {
 }
 .services-box-content p {
 	margin-bottom: 0;
-	padding: 25px 30px 35px;
+	/* padding: 25px 30px 35px; */
 }
 .services-overlay-icon {
 	position: absolute;
@@ -1916,7 +1998,7 @@ h5.vendor-wrap-title {
 	transform: translateX(40px) scale(.7);
 }
 .services-wrap {
-	padding: 0 50px;
+	margin: auto;
 }
 
 /* 12. Brand */
@@ -2998,10 +3080,10 @@ h5.vendor-wrap-title {
 	background: #55acee;
 }
 .footer-social ul li:nth-child(3) a {
-	background: #d71e18;
+	background: #1b1b1b;
 }
 .footer-social ul li:nth-child(4) a {
-	background: #1565c0;
+	background: #15c01d;
 }
 .footer-newsletter input {
 	width: 100%;
@@ -3099,6 +3181,73 @@ h5.vendor-wrap-title {
 	-webkit-animation-delay: 0.5s;
     animation-delay: 0.5s;
 
+}
+
+.video-slider {
+  position: absolute;
+  width: 100%;
+  height: 100vh; /* full screen height */
+  overflow: hidden;
+  opacity: 10;
+  z-index: -2;
+}
+
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+	object-fit: cover;
+  pointer-events: none; /* prevents clicks on video */
+  z-index: -2; /* keeps video behind content */
+}
+
+.video-background iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.multi-line-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;   /* limit to 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn_video_action img {
+	width: 40px;
+	height: 40px;
+  	opacity: 0.2;
+	cursor: pointer;
+}
+
+.footer-social2 ul {
+	display: flex;
+	flex-wrap: wrap;
+	text-align: center;
+}
+.footer-social2 ul li {
+	display: block;
+	margin-right: 9px;
+}
+.footer-social2 ul li a {
+	width: 36px;
+	height: 36px;
+	background-color: rgb(59, 89, 152);
+	display: block;
+	text-align: center;
+	line-height: 36px;
+	color: #fff;
+	font-size: 14px;
+	border-radius: 2px;
 }
 
 @-webkit-keyframes object_one {
