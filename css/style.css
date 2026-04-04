@@ -978,6 +978,7 @@ label {
 	flex-wrap: wrap;
 }
 .product-menu button {
+	min-width: 150px;
 	font-size: 14px;
 	font-weight: 500;
 	border: none;
