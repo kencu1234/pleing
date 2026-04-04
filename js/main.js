@@ -5,16 +5,16 @@
 function preloader() {
 	$('#preloader').delay(0).fadeOut();
 
-	const video = document.getElementById("videobg");
-  	video.playbackRate = 0.2;
-	$('#pause_button').hide()
+	// const video = document.getElementById("videobg");
+  	// video.playbackRate = 0.2;
+	// $('#pause_button').hide()
 
-	$('#play_button').click(function() {
-		playBGVideo()
-	});
-	$('#pause_button').click(function() {
-		playBGVideo()
-	});
+	// $('#play_button').click(function() {
+	// 	playBGVideo()
+	// });
+	// $('#pause_button').click(function() {
+	// 	playBGVideo()
+	// });
 
 	$('#popup-modal').on('hidden.bs.modal', function () {
 		$('#videoFrame').attr('src', '');
@@ -57,7 +57,6 @@ $(window).on('load', function () {
             filter: '.cat-zero' // <-- show only cat-zero items on load
         });
     });
-
 });
 
 
